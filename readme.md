@@ -73,20 +73,25 @@ select booking_id, u.name as customer_name, v.name as vehicle_name, start_date, 
 from bookings as b 
 inner join users as u on b.user_id = u.user_id
 inner join vehicles as v on b.vehicle_id = v.vehicle_id;
+```
 
----
-
-### 🔹 Query 2: NOT EXISTS 
+### 🔹 Query 2: NOT EXISTS  
 **Requirement:** Find all vehicles that have never been booked.
 
 **Explanation:**  
-This query uses NOT EXISTS to check whether a vehicle has any booking records.
+This query uses `NOT EXISTS` to check whether a vehicle has any booking records.  
 Vehicles with no bookings are returned.
 
 **SQL Solution:**
 ```sql
-select * from vehicles as v where not exists 
-  (select * from bookings as b where v.vehicle_id = b.vehicle_id);
+select * 
+from vehicles as v 
+where not exists (
+  select * 
+  from bookings as b 
+  where v.vehicle_id = b.vehicle_id
+);
+```
 
 ---
 
@@ -99,7 +104,7 @@ The `WHERE` clause filters records based on vehicle availability status and vehi
 **SQL Solution:**
 ```sql
 select * from vehicles as v where v.status = 'available' and v.type = 'car';
-
+```
 ---
 
 ### 🔹 Query 4: GROUP BY and HAVING 
@@ -114,7 +119,8 @@ The HAVING clause filters only vehicles with more than 2 bookings.
 select v.name as vehicle_name, count(*) as total_bookings from bookings as b 
   inner join vehicles as v on b.vehicle_id = v.vehicle_id 
   group by v.vehicle_id having count(*) > 2;
-
+```
+---
 ## 📁 Project Files
 - `queries.sql` → All SQL queries with solutions
 - ERD Link → https://drawsql.app/teams/vehiclerentalsystem/diagrams/vehiclerentalsystem-2
